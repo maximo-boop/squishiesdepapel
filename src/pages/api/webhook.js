@@ -1,12 +1,13 @@
-export const prerender = false;
+import { get, put, del } from "@vercel/blob";
+import nodemailer from "nodemailer";
 
-import { get } from "@vercel/blob";
+export const prerender = false;
 
 async function adjunto(archivo) {
   const blob = await get(archivo, { access: "private" });
   if (!blob) throw new Error(`No está en Blob: ${archivo}`);
   const datos = await new Response(blob.stream).arrayBuffer();
-  return { filename: archivo, content: Buffer.from(datos).toString("base64") };
+  return { filename: archivo, content: Buffer.from(datos) };
 }
 
 export async function POST({ request, url }) {
@@ -20,30 +21,47 @@ export async function POST({ request, url }) {
   });
   if (!res.ok) return new Response("error", { status: 500 });
   const pago = await res.json();
-  
+
   const [producto, email, extra] = (pago.external_reference ?? "").split("|");
   const minimo = extra === "extra" ? 6400 : 4900;
   if (pago.status !== "approved" || producto !== "squishies" || pago.transaction_amount < minimo)
     return new Response("ok");
 
-  const adjuntos = [await adjunto("squishies-de-verano.pdf")];
-  if (extra === "extra")
-    adjuntos.push(await adjunto("squishies-para-pintar.pdf"));
+  // Marca para no mandar dos veces si Mercado Pago repite el aviso
+  const marca = `enviados/${id}.txt`;
+  try {
+    await put(marca, "ok", { access: "private" });
+  } catch (error) {
+    const existe = await get(marca, { access: "private" });
+    if (existe) return new Response("ok");
+    console.error(error);
+    return new Response("error", { status: 500 });
+  }
 
-  const envio = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${import.meta.env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-      "Idempotency-Key": `pago-${id}`,
-    },
-    body: JSON.stringify({
-      from: import.meta.env.MAIL_FROM,
+  try {
+    const adjuntos = [await adjunto("squishies-de-verano.pdf")];
+    if (extra === "extra")
+      adjuntos.push(await adjunto("squishies-para-pintar.pdf"));
+
+    const correo = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: import.meta.env.GMAIL_USER,
+        pass: import.meta.env.GMAIL_APP_PASSWORD,
+      },
+    });
+
+    await correo.sendMail({
+      from: `Squishies <${import.meta.env.GMAIL_USER}>`,
       to: email,
       subject: "Tus Squishies de Verano",
       text: "¡Gracias por tu compra! Te adjuntamos el PDF.",
       attachments: adjuntos,
-    }),
-  });
-  return new Response(envio.ok ? "ok" : "error", { status: envio.ok ? 200 : 500 });
+    });
+    return new Response("ok");
+  } catch (error) {
+    console.error(error);
+    await del(marca); // permite reintentar
+    return new Response("error", { status: 500 });
+  }
 }
