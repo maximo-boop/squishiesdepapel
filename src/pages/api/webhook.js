@@ -1,5 +1,14 @@
 export const prerender = false;
 
+import { get } from "@vercel/blob";
+
+async function adjunto(archivo) {
+  const blob = await get(archivo, { access: "private" });
+  if (!blob) throw new Error(`No está en Blob: ${archivo}`);
+  const datos = await new Response(blob.stream).arrayBuffer();
+  return { filename: archivo, content: Buffer.from(datos).toString("base64") };
+}
+
 export async function POST({ request, url }) {
   const body = await request.json().catch(() => ({}));
   const id = url.searchParams.get("data.id") ?? body.data?.id;
@@ -17,9 +26,9 @@ export async function POST({ request, url }) {
   if (pago.status !== "approved" || producto !== "squishies" || pago.transaction_amount < minimo)
     return new Response("ok");
 
-  const adjuntos = [{ filename: "squishies-de-verano.pdf", path: import.meta.env.PDF_URL }];
+  const adjuntos = [await adjunto("squishies-de-verano.pdf")];
   if (extra === "extra")
-    adjuntos.push({ filename: "squishies-para-pintar.pdf", path: import.meta.env.PDF_EXTRA_URL });
+    adjuntos.push(await adjunto("squishies-para-pintar.pdf"));
 
   const envio = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -33,7 +42,7 @@ export async function POST({ request, url }) {
       to: email,
       subject: "Tus Squishies de Verano",
       text: "¡Gracias por tu compra! Te adjuntamos el PDF.",
-      attachments: [{ filename: "squishies-de-verano.pdf", path: import.meta.env.PDF_URL }],
+      attachments: adjuntos,
     }),
   });
   return new Response(envio.ok ? "ok" : "error", { status: envio.ok ? 200 : 500 });
