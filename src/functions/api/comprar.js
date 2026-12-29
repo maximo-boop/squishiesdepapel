@@ -1,15 +1,13 @@
-export const prerender = false;
-
-export async function POST({ request, redirect }) {
+export async function onRequestPost({ request, env }) {
   const form = await request.formData();
   const email = form.get("email");
   const extra = form.get("extra") === "si";
   const base = Date.now() < Date.parse("2027-01-10T23:59:59-03:00") ? 4900 : 6500;
-  const site = import.meta.env.SITE_URL;
+  const site = env.SITE_URL;
   const res = await fetch("https://api.mercadopago.com/checkout/preferences", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${import.meta.env.MP_ACCESS_TOKEN}`,
+      Authorization: `Bearer ${env.MP_ACCESS_TOKEN}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
@@ -24,5 +22,5 @@ export async function POST({ request, redirect }) {
     }),
   });
   if (!res.ok) return new Response("No pudimos iniciar el pago", { status: 502 });
-  return redirect((await res.json()).init_point, 303);
+  return Response.redirect((await res.json()).init_point, 303);
 }
