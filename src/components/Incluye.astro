@@ -1,10 +1,12 @@
 ---
 import Comprar from "./Comprar.astro";
 const cosas = [
-  ["frutilla", "18 diseños de verano", "Frente y dorso, con línea de corte."],
-  ["estrella", "Guía de armado", "Paso a paso, de la hoja al squishy.", "BONO"],
+  ["frutilla", "18 diseños de verano", "Frente y dorso, con línea de corte y guía de armado."],
+  ["estrella", "Stickers para decorar", "Para que cada squishy quede único.", "BONO"],
+  ["cangrejo", "Trucos de experto", "Para que queden blanditos y duren más.", "BONO"],
   ["flamenco", "Diseñá tu squishy", "Una plantilla para que inventen el suyo.", "BONO"],
-  ["sol", "18 para pintar", "Los mismos diseños en blanco y negro.", "EXTRA +$1.500"],
+  ["pina", "Mi colección", "Marcá, ponele nombre y completá el certificado.", "BONO"],
+  ["sol", "Para pintar", "17 dibujos de verano, uno por hoja.", "BONO"],
 ];
 ---
 <section id="precio">
@@ -26,7 +28,6 @@ const cosas = [
     <strong class="precio-actual">$4.900</strong>
     <p id="porUnidad">Menos de $290 por diseño</p>
     <Comprar />
-    <p class="mm">🎨 Podés sumar los de pintar en el próximo paso.</p>
     <p id="hasta">Hasta el 10/01. Después, $6.500.</p>
   </div>
 </section>

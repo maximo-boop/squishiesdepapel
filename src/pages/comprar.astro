@@ -17,8 +17,12 @@ import "../styles/global.css";
         <div class="trio">{["frutilla","sandia","pina"].map((d) => <img src={`/s/${d}.png`} alt="" />)}</div>
         <ul>
           <li>✅ 18 diseños para imprimir</li>
-          <li>🎁 Guía de armado</li>
+          <li>✅ Guía de armado paso a paso</li>
+          <li>🎁 Stickers para decorar</li>
+          <li>🎁 Trucos de experto</li>
           <li>🎁 Diseñá tu squishy</li>
+          <li>🎁 Mi colección + certificado</li>
+          <li>🎁 17 dibujos para pintar</li>
         </ul>
         <strong class="precio-actual">$4.900</strong>
         <p>Pago único</p>
@@ -34,8 +38,9 @@ import "../styles/global.css";
         </label>
         <button class="btn">Ir a pagar</button>
         <p class="pago">
+
           🔒 Pagás seguro con <img class="mp" src="/mercadopago.svg" alt="Mercado Pago" /> Mercado Pago
-          <br />📩 El PDF llega al aprobarse el pago
+          <br />📩 Los PDF llegan al aprobarse el pago
         </p>
       </form>
     </div>
@@ -48,22 +53,16 @@ import "../styles/global.css";
   const a = document.querySelector("#email");
   const b = document.querySelector("#email2");
   const boton = form.querySelector("button");
+  const precio = Date.now() > Date.parse("2027-01-10T23:59:59-03:00") ? "$7.500" : "$4.900";
   const revisar = () => b.setCustomValidity(a.value === b.value ? "" : "Los mails no coinciden");
   a.addEventListener("input", revisar);
   b.addEventListener("input", revisar);
   form.addEventListener("submit", () => { boton.disabled = true; boton.textContent = "Abriendo Mercado Pago…"; });
-  const extra = document.querySelector("#extra");
-  const total = () => {
-    const base = Date.now() < Date.parse("2027-01-10T23:59:59-03:00") ? 4900 : 6500;
+  window.addEventListener("pageshow", () => {
     boton.disabled = false;
-    boton.textContent = `Ir a pagar $${(base + (extra.checked ? 1500 : 0)).toLocaleString("es-AR")}`;
-  };
-  extra.addEventListener("change", total);
-  window.addEventListener("pageshow", total);
-  
-  if (Date.now() > Date.parse("2027-01-10T23:59:59-03:00")) {
-    document.querySelector(".precio-actual").textContent = "$6.500";
-  }
+    boton.textContent = `Ir a pagar ${precio}`;
+  });
+  document.querySelector(".precio-actual").textContent = precio;
 </script>
 
 <style>
