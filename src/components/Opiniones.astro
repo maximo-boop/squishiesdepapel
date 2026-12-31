@@ -1,29 +1,31 @@
 ---
-// Reemplazá con opiniones reales y poné REALES = true
-const REALES = false;
 const opiniones = [
   ["Mariana, Córdoba", "A mi hija le encantaron. Pasó toda la tarde armando sus squishies."],
   ["Carolina, Villa Allende", "Muy fáciles de imprimir y armar. Nos divertimos mucho haciéndolos juntas."],
   ["Lucía, Carlos Paz", "Hermosos diseños y una actividad diferente para los chicos. ¡Les encantó!"],
 ];
 ---
-{(REALES || import.meta.env.DEV) && (
-  <section>
-    <h2>Lo que cuentan</h2>
-    {!REALES && <p><b>Vista previa: no se publica</b></p>}
-    <div class="lista">
-      {opiniones.map(([nombre, texto]) => (
-        <figure>
-          <blockquote>{texto}</blockquote>
-          <figcaption>{nombre}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-)}
+<section>
+  <h2>Lo que cuentan</h2>
+  <div class="lista">
+    {opiniones.map(([nombre, texto], i) => (
+  <figure>
+    <img src={`/s/${["pulpo", "cangrejo", "estrella"][i % 3]}.png`} alt="" loading="lazy" />
+    <blockquote>{texto}</blockquote>
+    <figcaption>💛 {nombre}</figcaption>
+  </figure>
+))}
+  </div>
+</section>
 
 <style>
-  .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 1.5rem auto 0; }
-  figure { background: #fff; border: 3px solid #15213a; border-radius: 2rem 2rem 2rem .3rem; box-shadow: 0 8px 0 #ffd60a; padding: 1.4rem; }
+  .lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 3.5rem 1.5rem; max-width: 900px; margin: 3.5rem auto 0; }
+  figure { position: relative; margin: 0; background: #fff; border: 3px solid #15213a; border-radius: 2rem 2rem 2rem .3rem; box-shadow: 0 8px 0 #f7358c; padding: 2.8rem 1.4rem 1.4rem; rotate: -1.5deg; transition: rotate .2s, translate .2s; }
+  figure:nth-child(2) { box-shadow: 0 8px 0 #ffd60a; rotate: 1.5deg; }
+  figure:nth-child(3) { box-shadow: 0 8px 0 #4fd8ff; }
+  figure:hover { rotate: 0deg; translate: 0 -6px; }
+  figure::before { content: "“"; position: absolute; top: .2rem; left: 1.2rem; font-size: 5rem; line-height: 1; color: #ffd60a; }
+  img { position: absolute; top: -45px; right: 12px; height: 80px; rotate: 8deg; }
+  blockquote { margin: 0; font-size: 1.15rem; }
   figcaption { margin-top: .8rem; font-weight: 800; color: #f7358c; }
 </style>

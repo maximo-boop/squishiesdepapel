@@ -24,26 +24,33 @@ const cosas = [
   </div>
 
   <div class="caja">
-    <p class="etiqueta">Precio de lanzamiento</p>
-    <strong class="precio-actual">$4.900</strong>
-    <p id="porUnidad">Menos de $290 por diseño</p>
-    <Comprar />
-    <p id="hasta">Hasta el 10/01. Después, $6.500.</p>
+  <div class="trio">
+    {["frutilla", "sandia", "pina"].map((d) => <img src={`/s/${d}.png`} alt="" loading="lazy" />)}
   </div>
+  <p class="etiqueta">Precio de lanzamiento</p>
+  <strong class="precio-actual">$4.900</strong>
+  <p id="porUnidad">Menos de $290 por diseño</p>
+  <ul>
+    <li>✅ 18 squishies para imprimir</li>
+    <li>🎨 17 dibujos para pintar, ¡incluidos!</li>
+    <li>🎁 Y 4 bonos más!</li>
+    <li>♾️ Imprimilos las veces que quieras en casa</li>
+  </ul>
+  <Comprar />
+  <p class="confianza">🔒 Pagás con Mercado Pago · 📩 Llega a tu mail</p>
+  <p id="hasta">⏰ Hasta el 10/01. Después, $7.500.</p>
+</div>
 </section>
 
 <script>
   if (Date.now() > Date.parse("2027-01-10T23:59:59-03:00")) {
-    document.querySelectorAll(".precio-actual").forEach((e) => (e.textContent = "$6.500"));
-    document.querySelector("#porUnidad")?.remove();
-    document.querySelector("#hasta")?.remove();
+    document.querySelectorAll(".precio-actual").forEach((e) => (e.textContent = "$7.500"));
+    document.querySelectorAll(".etiqueta, #porUnidad, #hasta").forEach((e) => e.remove());
   }
 </script>
 
 <style>
-  .mm {
-    margin-top: 1rem;
-  }
+  
   .cosas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 2rem auto; }
   article { position: relative; background: #fff8ec; border: 3px solid #15213a; border-radius: 2rem; padding: 1.8rem 1rem 1.2rem; }
   img { height: 110px; }
@@ -53,4 +60,12 @@ const cosas = [
   .etiqueta { font-weight: 800; font-size: 1.4rem; }
   strong { display: block; font-size: 5rem; line-height: 1; color: #f7358c; }
   #hasta { margin-top: 1rem; font-weight: 700; }
+  .trio { display: flex; justify-content: center; margin-top: -4.5rem; }
+.trio img { height: 90px; width: 30%; object-fit: contain; }
+.caja { margin-top: 5rem; }
+.caja ul { list-style: none; width: fit-content; margin: 1rem auto; padding: 0; text-align: left; font-weight: 700; }
+.confianza { margin-top: .8rem; font-size: .95rem; }
+.caja :global(.btn) { animation: latido 1.8s ease-in-out infinite; }
+@keyframes latido { 50% { scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) { .caja :global(.btn) { animation: none; } }
 </style>
