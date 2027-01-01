@@ -12,10 +12,9 @@ export async function onRequestPost({ request, env }) {
   if (!res.ok) return new Response("error", { status: 500 });
   const pago = await res.json();
 
-  const [producto, email, extra] = (pago.external_reference ?? "").split("|");
-  const minimo = extra === "extra" ? 6400 : 4900;
-  console.log("pago", pago.status, producto, extra, pago.transaction_amount);
-  if (pago.status !== "approved" || producto !== "squishies" || pago.transaction_amount < minimo)
+  const [producto, email] = (pago.external_reference ?? "").split("|");
+  console.log("pago", pago.status, producto, pago.transaction_amount);
+  if (pago.status !== "approved" || producto !== "squishies" || pago.transaction_amount < 4900)
     return new Response("ok");
 
   // Para no mandar dos veces
@@ -24,7 +23,7 @@ export async function onRequestPost({ request, env }) {
   // El script de Google manda el mail con los PDF
   const envio = await fetch(env.SCRIPT_URL, {
     method: "POST",
-    body: JSON.stringify({ clave: env.SCRIPT_CLAVE, email, extra: extra === "extra" }),
+    body: JSON.stringify({ clave: env.SCRIPT_CLAVE, email, extra: true }),
   });
   const respuesta = await envio.text();
   if (respuesta !== "ok") {
