@@ -1,7 +1,7 @@
 export async function onRequestPost({ request, env }) {
   const form = await request.formData();
   const email = form.get("email");
-  const precio = Date.now() < Date.parse("2027-01-10T23:59:59-03:00") ? 4900 : 7500;
+  const precio = Date.now() < Date.parse("2027-01-17T23:59:59-03:00") ? 4900 : 7500;
   const site = env.SITE_URL;
   const res = await fetch("https://api.mercadopago.com/checkout/preferences", {
     method: "POST",

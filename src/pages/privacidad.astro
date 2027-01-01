@@ -1,0 +1,45 @@
+---
+import "../styles/global.css";
+import Layout from "../layouts/Layout.astro";
+const responsable = "Máximo Silva";
+const domicilio = "Roque Sáenz Peña 171, Valle Hermoso, Córdoba";
+const mail = "papelfeliz.tienda@gmail.com";
+---
+
+<Layout title="Política de privacidad">
+  <section style="max-width:700px;margin:auto;text-align:left">
+    <a href="/">← Volver</a>
+    <h2>Política de privacidad</h2>
+    <p>Responsable: {responsable} (Papelitos Squishy). Domicilio: {domicilio}. Contacto: {mail}</p>
+
+    <h3>Qué datos usamos</h3>
+    <p>Tu correo, los datos de tu compra y, si aceptás, datos de navegación.</p>
+    <p>El correo es obligatorio para comprar: sin él no podemos enviarte los archivos. Aceptar el píxel es opcional.</p>
+
+    <h3>Para qué</h3>
+    <p>Para procesar el pago, enviarte los archivos, ayudarte si hay un problema y medir nuestros anuncios.</p>
+
+    <h3>Con quién los compartimos</h3>
+    <p>Con Mercado Pago para cobrar y con los servicios que usamos para alojar la web y enviar los correos. Si aceptás, también con Meta mediante su píxel, que usa cookies y puede recibir tu correo cifrado. Algunos de estos servicios pueden procesar datos fuera de Argentina.</p>
+
+    <h3>Tus derechos</h3>
+    <p>Podés pedir ver, corregir o borrar tus datos escribiendo a {mail}. La Agencia de Acceso a la Información Pública, órgano de control de la Ley 25.326, recibe denuncias y reclamos.</p>
+
+    <h3>Cambiar tu elección</h3>
+    <button type="button" id="cambiar">Volver a elegir sobre el píxel</button>
+  </section>
+  <script is:inline>
+    document.getElementById('cambiar').onclick = () => {
+      localStorage.removeItem('consentimiento');
+      location.reload();
+    };
+  </script>
+</Layout>
+
+<style>
+  h2 { margin: 1rem 0; }
+  h3 { margin: 1.8rem 0 .5rem; }
+  p { margin: 0 0 .8rem; }
+  a { color: #15213a; font-weight: 700; }
+  button { font: inherit; cursor: pointer; padding: .6rem 1.2rem; border: 3px solid #15213a; border-radius: 2rem; background: #fff; color: #15213a; }
+</style>

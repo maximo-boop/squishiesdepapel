@@ -1,15 +1,11 @@
 ---
 import "../styles/global.css";
-const mail = "hola@tudominio.com";
+import Layout from "../layouts/Layout.astro"
+const mail = "papelfeliz.tienda@gmail.com";
 ---
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>¡Gracias por tu compra!</title>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
-</head>
-<body>
+
+<Layout title="¡Gracias por tu compra!">
+  
   <section>
     <div class="trio">
       {["frutilla","sandia","pina"].map((d) => <img src={`/s/${d}.png`} alt="" />)}
@@ -24,13 +20,26 @@ const mail = "hola@tudominio.com";
     <a class="btn" href={`mailto:${mail}?subject=No me llegó el PDF`}>No me llegó</a>
     <p><a href="/">Volver al inicio</a></p>
   </section>
-</body>
-</html>
+</Layout>
 
 <script>
-  if (new URLSearchParams(location.search).get("status") === "pending") {
+  const params = new URLSearchParams(location.search);
+
+  if (params.get("status") === "pending") {
     document.querySelector("#titulo").textContent = "¡Ya casi!";
     document.querySelector("#estado").textContent = "Tu pago está pendiente. Cuando se apruebe, te llega el PDF al mail.";
+  }
+
+  const id = params.get("payment_id");
+  if (id && !localStorage.getItem("compra_" + id)) {
+    fetch(`/api/verificar-pago?payment_id=${encodeURIComponent(id)}`)
+      .then((r) => r.json())
+      .then(({ aprobado, valor }) => {
+        const fbq = (window as any).fbq;
+        if (!aprobado || !fbq || localStorage.getItem("consentimiento") !== "si") return;
+        fbq("track", "Purchase", { value: valor, currency: "ARS" }, { eventID: id });
+        localStorage.setItem("compra_" + id, "1");
+      });
   }
 </script>
 

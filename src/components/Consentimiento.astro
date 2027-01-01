@@ -1,0 +1,52 @@
+<div id="consentimiento" hidden>
+  <img src="/s/frutilla.png" alt="" />
+  <strong>¡Una cosita antes de apretar! 🍓</strong>
+  <p>Usamos el píxel de Meta para medir nuestros anuncios y podemos compartirle tu correo cifrado. <a href="/privacidad">Más info</a></p>
+  <button type="button" id="aceptar">¡Aceptar!</button>
+  <button type="button" id="rechazar">Rechazar</button>
+</div>
+
+<script is:inline>
+(() => {
+  const n = window.fbq = function () {
+    n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+  };
+  window._fbq = n;
+  n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+  fbq('init', '2649426662220709');
+  fbq('track', 'PageView');
+
+  const cargar = () => {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(s);
+  };
+
+  const aviso = document.getElementById('consentimiento');
+  const eleccion = localStorage.getItem('consentimiento');
+  if (eleccion === 'si') cargar();
+  else if (eleccion !== 'no') aviso.hidden = false;
+
+  const elegir = (valor) => {
+    localStorage.setItem('consentimiento', valor);
+    aviso.hidden = true;
+    if (valor === 'si') cargar();
+  };
+  document.getElementById('aceptar').onclick = () => elegir('si');
+  document.getElementById('rechazar').onclick = () => elegir('no');
+})();
+</script>
+
+<style>
+  #consentimiento { position: fixed; bottom: 1rem; left: 1rem; right: 1rem; z-index: 999; max-width: 420px; margin: auto; padding: 1rem 1.2rem; background: #fff8ec; color: #15213a; border: 5px solid #f7358c; border-radius: 2rem; box-shadow: 0 8px 0 #15213a; text-align: center; }
+  #consentimiento[hidden] { display: none; }
+  img { width: 55px; height: 55px; object-fit: contain; }
+  strong { display: block; font-size: 1.2rem; }
+  p { margin: .4rem 0; font-size: .95rem; }
+  a { color: #15213a; font-weight: 700; }
+  button { font: inherit; cursor: pointer; }
+  #aceptar { display: block; width: 100%; padding: .7rem; background: #f7358c; color: #fff; font-weight: 800; font-size: 1.1rem; border: 3px solid #15213a; border-radius: 2rem; box-shadow: 0 4px 0 #15213a; }
+  #aceptar:active { transform: translateY(3px); box-shadow: 0 1px 0 #15213a; }
+  #rechazar { margin-top: .7rem; background: none; border: 0; text-decoration: underline; color: #15213a; }
+</style>

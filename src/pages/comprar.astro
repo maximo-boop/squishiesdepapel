@@ -1,14 +1,9 @@
 ---
 import "../styles/global.css";
+import Layout from "../layouts/Layout.astro"
 ---
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Comprar Squishies de Verano</title>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" />
-</head>
-<body>
+
+<Layout title="Comprar Squishies de Verano"> 
   <section>
     <a href="/">← Volver</a>
     <h2>¡Ya casi son tuyos!</h2>
@@ -42,19 +37,26 @@ import "../styles/global.css";
       </form>
     </div>
   </section>
-</body>
-</html>
+  <script is:inline>
+    const valor = Date.now() > Date.parse("2027-01-17T23:59:59-03:00") ? 7500 : 4900;
+    fbq('track', 'InitiateCheckout', { value: valor, currency: 'ARS' });
+  </script>
+</Layout>
 
 <script>
   const form = document.querySelector("form");
   const a = document.querySelector("#email");
   const b = document.querySelector("#email2");
   const boton = form.querySelector("button");
-  const precio = Date.now() > Date.parse("2027-01-10T23:59:59-03:00") ? "$7.500" : "$4.900";
+  const precio = Date.now() > Date.parse("2027-01-17T23:59:59-03:00") ? "$7.500" : "$4.900";
   const revisar = () => b.setCustomValidity(a.value === b.value ? "" : "Los mails no coinciden");
   a.addEventListener("input", revisar);
   b.addEventListener("input", revisar);
-  form.addEventListener("submit", () => { boton.disabled = true; boton.textContent = "Abriendo Mercado Pago…"; });
+  form.addEventListener("submit", () => {
+    boton.disabled = true;
+    boton.textContent = "Abriendo Mercado Pago…";
+    (window as any).fbq?.('track', 'AddPaymentInfo');
+  });
   window.addEventListener("pageshow", () => {
     boton.disabled = false;
     boton.textContent = `Ir a pagar ${precio}`;

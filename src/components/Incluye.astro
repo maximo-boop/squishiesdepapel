@@ -43,9 +43,22 @@ const cosas = [
 </section>
 
 <script>
-  if (Date.now() > Date.parse("2027-01-10T23:59:59-03:00")) {
+  if (Date.now() > Date.parse("2027-01-17T23:59:59-03:00")) {
     document.querySelectorAll(".precio-actual").forEach((e) => (e.textContent = "$7.500"));
     document.querySelectorAll(".etiqueta, #porUnidad, #hasta").forEach((e) => e.remove());
+  }
+</script>
+<script is:inline>
+  const seccion = document.getElementById('precio');
+  if (seccion) {
+    const observador = new IntersectionObserver(([entrada]) => {
+      if (entrada.isIntersecting) {
+        const valor = Date.now() > Date.parse("2027-01-17T23:59:59-03:00") ? 7500 : 4900;
+        fbq('track', 'InitiateCheckout', { value: valor, currency: 'ARS' });
+        observador.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observador.observe(seccion);
   }
 </script>
 

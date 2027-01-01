@@ -2,17 +2,27 @@
 const mail = "papelfeliz.tienda@gmail.com";
 ---
 <footer>
-  <b>Papel Feliz</b>
+  <div class="frutas">
+    {["frutilla","sandia","pina"].map((d) => <img src={`/s/${d}.png`} alt="" loading="lazy" />)}
+  </div>
+  <b>Papelitos Squishy Feliz</b>
   <p>Squishies imprimibles para tardes sin pantallas.</p>
   <nav>
-    <a href={`mailto:${mail}`}>Contacto</a>
+    <a href={`mailto:${mail}`}>💌 Contacto</a>
+    <a href="/privacidad">🔒 Privacidad</a>
     <a href={`mailto:${mail}?subject=Arrepentimiento de compra`}>Botón de arrepentimiento</a>
   </nav>
+  <small>© {new Date().getFullYear()} Papel Feliz</small>
 </footer>
 
 <style>
-  footer { background: #15213a; color: #fff; padding: 2.5rem 1.2rem; }
-  b { font-size: 1.8rem; color: #ffd60a; }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; margin-top: 1rem; }
-  a { color: #aee7fb; }
+  footer { position: relative; background: #15213a; color: #fff; padding: 3rem 1.2rem 1.5rem; text-align: center; }
+  footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: radial-gradient(circle at 14px 0, #f7358c 14px, transparent 15px) repeat-x; background-size: 28px 14px; }
+  .frutas { display: flex; justify-content: center; gap: .8rem; margin-bottom: .8rem; }
+  img { width: 55px; height: 55px; object-fit: contain; }
+  b { font-size: 2rem; color: #ffd60a; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin: 1.5rem 0; }
+  a { color: #fff; text-decoration: none; padding: .6rem 1.1rem; border: 2px solid #aee7fb; border-radius: 2rem; font-weight: 700; }
+  a:hover, a:focus-visible { background: #aee7fb; color: #15213a; }
+  small { opacity: .7; }
 </style>

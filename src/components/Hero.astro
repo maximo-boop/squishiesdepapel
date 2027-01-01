@@ -7,7 +7,9 @@ const trio = ["frutilla", "sandia", "pina"];
   <p class="que">18 diseños en PDF para imprimir, rellenar y apretar + dibujos para pintar</p>
 
   <div class="trio">
-    {trio.map((d) => <img src={`/s/${d}.png`} alt={`Squishy de ${d}`} />)}
+    {trio.map((d) => (
+      <img src={`/s/${d}.png`} alt={`Squishy de ${d}`} loading="eager" fetchpriority="high" decoding="async" />
+    ))}
   </div>
 
   <a class="btn" href="#precio">¡Los quiero por <span class="precio-actual">$4.900</span>!</a>
