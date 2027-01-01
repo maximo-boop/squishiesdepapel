@@ -14,7 +14,8 @@ export async function onRequestPost({ request, env }) {
         { title: "Squishies de Verano + 5 bonos (PDF)", quantity: 1, unit_price: precio, currency_id: "ARS" },
       ],
       // "extra" va siempre: así se sigue enviando el PDF para pintar
-      external_reference: `squishies|${email}|extra`,
+      external_reference: "squishies",
+      metadata: { email },
       notification_url: `${site}/api/webhook`,
       back_urls: { success: `${site}/gracias`, pending: `${site}/gracias`, failure: site },
       auto_return: "approved",

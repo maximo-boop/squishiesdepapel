@@ -12,7 +12,8 @@ export async function onRequestPost({ request, env }) {
   if (!res.ok) return new Response("error", { status: 500 });
   const pago = await res.json();
 
-  const [producto, email] = (pago.external_reference ?? "").split("|");
+  const [producto, emailViejo] = (pago.external_reference ?? "").split("|");
+  const email = pago.metadata?.email ?? emailViejo;
   console.log("pago", pago.status, producto, pago.transaction_amount);
   if (pago.status !== "approved" || producto !== "squishies" || pago.transaction_amount < 4900)
     return new Response("ok");

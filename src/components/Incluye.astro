@@ -54,7 +54,7 @@ const cosas = [
     const observador = new IntersectionObserver(([entrada]) => {
       if (entrada.isIntersecting) {
         const valor = Date.now() > Date.parse("2027-01-17T23:59:59-03:00") ? 7500 : 4900;
-        fbq('track', 'InitiateCheckout', { value: valor, currency: 'ARS' });
+        fbq('track', 'ViewContent', { value: valor, currency: 'ARS' });
         observador.disconnect();
       }
     }, { threshold: 0.3 });
