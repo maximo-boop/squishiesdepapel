@@ -7,7 +7,7 @@ export async function onRequestGet({ request, env }) {
   });
   if (!res.ok) return Response.json({ aprobado: false });
 
-  const pago: any = await res.json();
+  const pago = await res.json();
   const aprobado = pago.status === "approved" &&
     [4900, 7500].includes(pago.transaction_amount);
 
