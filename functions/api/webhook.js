@@ -24,7 +24,7 @@ export async function onRequestPost({ request, env }) {
   // El script de Google manda el mail con los PDF
   const envio = await fetch(env.SCRIPT_URL, {
     method: "POST",
-    body: JSON.stringify({ clave: env.SCRIPT_CLAVE, email, extra: true }),
+    body: JSON.stringify({ clave: env.SCRIPT_CLAVE, email, extra: true, id: String(id) }),
   });
   const respuesta = await envio.text();
   if (respuesta !== "ok") {
